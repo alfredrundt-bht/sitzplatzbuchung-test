@@ -3,6 +3,9 @@ class BookingCart:
         self.selected_seats = []
 
     def add_seat(self, seat_id: str, price: float):
+        if price < 0:
+            raise ValueError("Preis darf nicht negativ sein.")
+
         self.selected_seats.append({
             "seat_id": seat_id,
             "price": price
